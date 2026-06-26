@@ -1,0 +1,7 @@
+numpy
+mediapipe
+scikit-learn
+gtts
+playsound
+flask
+opencv-python

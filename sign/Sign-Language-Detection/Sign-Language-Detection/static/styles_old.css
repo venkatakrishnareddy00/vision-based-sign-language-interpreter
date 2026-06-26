@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3f 50%, #16213e 100%);
+    color: #fff;
+    display: flex;
+}
+
+.main-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background: rgba(15, 15, 30, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(100, 200, 255, 0.3);
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 2.5em;
+    font-weight: 700;
+    background: linear-gradient(135deg, #64c8ff 0%, #00e5ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 255, 136, 0.15);
+    border: 1px solid rgba(0, 255, 136, 0.4);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #00ff88;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.status-text {
+    color: #00ff88;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Video Section */
+.video-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(100, 200, 255, 0.2);
+    border: 2px solid rgba(100, 200, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.video-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.pulse {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 12px;
+    height: 12px;
+    background: #00ff88;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.3);
+    animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.3);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(0, 255, 136, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.3);
+    }
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(100, 200, 255, 0.1);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(100, 200, 255, 0.3);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 200, 255, 0.5);
+}
+
+/* Cards */
+.gesture-card,
+.stats-card,
+.instructions-card {
+    background: rgba(20, 30, 60, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(100, 200, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.card-header h3 {
+    font-size: 1.1em;
+    color: #64c8ff;
+    font-weight: 600;
+}
+
+/* Gesture Display */
+.gesture-display {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.gesture-text {
+    font-size: 4em;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.gesture-label {
+    font-size: 1.5em;
+    color: #00ff88;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+}
+
+/* Stats Card */
+.stats-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 255, 136, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    border-left: 3px solid #00ff88;
+}
+
+.stat-icon {
+    font-size: 1.8em;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.85em;
+    color: #999;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 1.3em;
+    color: #00ff88;
+    font-weight: 700;
+}
+
+/* Instructions Card */
+.instructions-card h3 {
+    color: #64c8ff;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.instructions-card ul {
+    list-style: none;
+}
+
+.instructions-card li {
+    padding: 8px 0;
+    color: #bbb;
+    font-size: 0.95em;
+    border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.instructions-card li:last-child {
+    border-bottom: none;
+}
+
+.instructions-card li:hover {
+    color: #64c8ff;
+    padding-left: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .content-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        height: auto;
+        padding-right: 0;
+    }
+
+    .gesture-card,
+    .stats-card,
+    .instructions-card {
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8em;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .content-wrapper {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .sidebar {
+        flex-direction: column;
+    }
+
+    .gesture-text {
+        font-size: 3em;
+    }
+
+    .gesture-label {
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-container {
+        height: auto;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .title {
+        font-size: 1.4em;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .video-section {
+        height: 300px;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .gesture-text {
+        font-size: 2.5em;
+    }
+}
+    height: auto;
+    border-radius: 8px;
+}

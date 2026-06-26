@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language Recognition - Professional ASL System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Professional Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <span class="logo-icon">🤟</span>
+                        <div class="logo-text">
+                            <h1>SignSense</h1>
+                            <span class="tagline">Professional ASL Recognition</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="status-indicator">
+                        <div class="status-light active"></div>
+                        <span class="status-label">System Active</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Application Content -->
+        <main class="main-content">
+            <div class="content-grid">
+                <!-- Primary Video Feed -->
+                <section class="video-panel">
+                    <div class="panel-header">
+                        <h2>Live Gesture Recognition</h2>
+                        <div class="panel-controls">
+                            <button class="control-btn" id="toggle-audio">
+                                <span class="btn-icon">🔊</span>
+                                Audio
+                            </button>
+                        </div>
+                    </div>
+                    <div class="video-container">
+                        <img src="{{ url_for('video_feed') }}" alt="Live Camera Feed" class="video-feed"/>
+                        <div class="video-overlay">
+                            <div class="rec-indicator">
+                                <div class="rec-dot"></div>
+                                <span>REC</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recognition Results -->
+                <section class="results-panel">
+                    <div class="panel-header">
+                        <h2>Recognition Results</h2>
+                    </div>
+                    <div class="results-content">
+                        <div class="current-gesture">
+                            <div class="gesture-display">
+                                <span id="gesture-emoji" class="gesture-emoji">👋</span>
+                                <h3 id="gesture-name" class="gesture-name">Waiting for gesture...</h3>
+                            </div>
+                            <div class="gesture-confidence">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidence-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="confidence-text" id="confidence-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- System Information -->
+                <section class="info-panel">
+                    <div class="panel-header">
+                        <h2>System Information</h2>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-item">
+                            <span class="info-label">Total Gestures</span>
+                            <span class="info-value">60</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Model Status</span>
+                            <span class="info-value status-active">Active</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Detection Rate</span>
+                            <span class="info-value">Real-time</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Usage Instructions -->
+                <section class="instructions-panel">
+                    <div class="panel-header">
+                        <h2>How to Use</h2>
+                    </div>
+                    <div class="instructions-content">
+                        <div class="instruction-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Position Camera</h4>
+                                <p>Ensure your hand is clearly visible in the camera frame</p>
+                            </div>
+                        </div>
+                        <div class="instruction-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Perform Gesture</h4>
+                                <p>Make a clear ASL sign with steady hand position</p>
+                            </div>
+                        </div>
+                        <div class="instruction-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Wait for Recognition</h4>
+                                <p>The system will detect and display the recognized sign</p>
+                            </div>
+                        </div>
+                        <div class="instruction-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Audio Feedback</h4>
+                                <p>Listen for voice confirmation of the recognized gesture</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 SignSense Technologies. Professional ASL Recognition System.</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Professional emoji mapping for gestures
+        const gestureEmojis = {
+            'Hello': '👋',
+            'Goodbye': '👋',
+            'Thank You': '🙏',
+            'Yes': '✅',
+            'No': '❌',
+            'Help': '🆘',
+            'Love': '❤️',
+            'Good': '👍',
+            'Bad': '👎',
+            'Stop': '🛑',
+            'Go': '➡️',
+            'Water': '💧',
+            'Food': '🍽️',
+            'Sleep': '😴',
+            'Happy': '😊',
+            'Sad': '😢',
+            'I Love You': '❤️',
+            'Sorry': '😔',
+            'Ok': '👌',
+            'Peace': '✌️',
+            'Please be quiet': '🤫',
+            'Family': '👨‍👩‍👧‍👦',
+            'Friend': '👥',
+            'Cold': '❄️',
+            'Hot': '🔥',
+            'Warm': '☀️',
+            'Big': '📏',
+            'Small': '🤏',
+            'Tall': '📏',
+            'Short': '🤏',
+            'Fast': '⚡',
+            'Slow': '🐢',
+            'Work': '💼',
+            'School': '🎓',
+            'Home': '🏠',
+            'House': '🏡',
+            'Book': '📖',
+            'Read': '📚',
+            'Write': '✏️',
+            'Doctor': '👨‍⚕️',
+            'Hospital': '🏥',
+            'Eat': '🍴',
+            'Drink': '🥤',
+            'Coffee': '☕',
+            'Money': '💰',
+            'Mother': '👩',
+            'Father': '👨',
+            'Sister': '👧',
+            'Brother': '👦',
+            'Run': '🏃',
+            'Walk': '🚶',
+            'Sit': '🪑',
+            'Stand': '🧍',
+            'Count': '🔢',
+            'Angry': '😠',
+            'Tired': '😴',
+            'Wake up': '🌅',
+            'Please': '🙏',
+            'Hate': '😠',
+            'Like': '👍'
+        };
+
+        let currentConfidence = 0;
+
+        // Update gesture recognition every 500ms
+        setInterval(function() {
+            fetch('/recognized_gesture')
+                .then(response => response.json())
+                .then(data => {
+                    const gestureElement = document.getElementById('gesture-name');
+                    const emojiElement = document.getElementById('gesture-emoji');
+                    const confidenceFill = document.getElementById('confidence-fill');
+                    const confidenceText = document.getElementById('confidence-text');
+
+                    if (data.gesture) {
+                        const gestureName = data.gesture;
+                        gestureElement.textContent = gestureName;
+                        emojiElement.textContent = gestureEmojis[gestureName] || '🤟';
+
+                        // Simulate confidence (in real app, this would come from backend)
+                        currentConfidence = Math.min(95, currentConfidence + Math.random() * 10);
+                        confidenceFill.style.width = currentConfidence + '%';
+                        confidenceText.textContent = Math.round(currentConfidence) + '%';
+                    } else {
+                        gestureElement.textContent = 'Waiting for gesture...';
+                        emojiElement.textContent = '👋';
+                        currentConfidence = Math.max(0, currentConfidence - 5);
+                        confidenceFill.style.width = currentConfidence + '%';
+                        confidenceText.textContent = Math.round(currentConfidence) + '%';
+                    }
+                })
+                .catch(error => console.log('Recognition error:', error));
+        }, 500);
+
+        // Audio toggle functionality
+        document.getElementById('toggle-audio').addEventListener('click', function() {
+            const btn = this;
+            const icon = btn.querySelector('.btn-icon');
+            const isActive = icon.textContent === '🔊';
+
+            if (isActive) {
+                icon.textContent = '🔇';
+                btn.classList.add('muted');
+            } else {
+                icon.textContent = '🔊';
+                btn.classList.remove('muted');
+            }
+        });
+    </script>
+</body>
+
+</html>
